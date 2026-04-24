@@ -1,0 +1,408 @@
+{
+  "info": {
+    "_postman_id": "1397f23b-60d7-4ef3-b45f-d5dc20c8f393",
+    "name": "Booker",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "16386990"
+  },
+  "item": [
+    {
+      "name": "Create Booking",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Verifying Booking Id\", function () {\r",
+              "    var jsonData = pm.response.json();\r",
+              "    var bookingId = jsonData.bookingid;\r",
+              "\r",
+              "    pm.environment.set(\"BookingId\", bookingId);\r",
+              "    pm.expect(bookingId).to.not.be.null;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Verifying Booking FirstName\", function () {\r",
+              "    var jsonData = pm.response.json();\r",
+              "    var firstName = jsonData.booking.firstname;\r",
+              "\r",
+              "    pm.environment.set(\"FirstName\", firstName);\r",
+              "\r",
+              "    pm.expect(firstName).to.not.be.empty;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Verifying Booking LastName\", function () {\r",
+              "    var jsonData = pm.response.json();\r",
+              "    var lastName = jsonData.booking.lastname;\r",
+              "\r",
+              "    pm.environment.set(\"LastName\", lastName);\r",
+              "\r",
+              "    pm.expect(lastName).to.not.be.empty;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Verifying Booking Price\", function () {\r",
+              "    var jsonData = pm.response.json();\r",
+              "    var price = jsonData.booking.totalprice;\r",
+              "\r",
+              "    pm.environment.set(\"Price\", price);\r",
+              "\r",
+              "    pm.expect(price).to.not.be.null;\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"firstname\" : \"Roberto\",\r\n    \"lastname\" : \"Madrigal\",\r\n    \"totalprice\" : 600,\r\n    \"depositpaid\" : true,\r\n    \"bookingdates\" : {\r\n        \"checkin\" : \"2018-01-01\",\r\n        \"checkout\" : \"2018-01-01\"\r\n    },\r\n    \"additionalneeds\" : \"Breakfast\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://restful-booker.herokuapp.com/booking",
+          "protocol": "https",
+          "host": [
+            "restful-booker",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "booking"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Booking",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Verifying FirstName is correct\", function () {\r",
+              "    var jsonData = pm.response.json();\r",
+              "    var current_FirstName = jsonData.firstname;\r",
+              "    var expected_FirstName = pm.environment.get(\"FirstName\");\r",
+              "    console.log(\" Current Value is \" +current_FirstName+ \" and the expected value is \" +expected_FirstName);\r",
+              "\r",
+              "    pm.expect(current_FirstName).to.eql(expected_FirstName);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Verifying LastName is correct\", function () {\r",
+              "    var jsonData = pm.response.json();\r",
+              "    var current_LastName = jsonData.lastname;\r",
+              "    var expected_LastName = pm.environment.get(\"LastName\");\r",
+              "    console.log(\" Current Value is \" +current_LastName+ \" and the expected value is \" +expected_LastName);\r",
+              "\r",
+              "    pm.expect(current_LastName).to.eql(expected_LastName);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Verifying Price is correct\", function () {\r",
+              "    var jsonData = pm.response.json();\r",
+              "    var current_Price = jsonData.totalprice;\r",
+              "    var expected_Price = pm.environment.get(\"Price\");\r",
+              "    console.log(\" Current Value is \" +current_Price+ \" and the expected value is \" +expected_Price);\r",
+              "\r",
+              "    pm.expect(current_Price).to.eql(expected_Price);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://restful-booker.herokuapp.com/booking/{{BookingId}}",
+          "protocol": "https",
+          "host": [
+            "restful-booker",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "booking",
+            "{{BookingId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Booking",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "// Function to generate a random number with three digits\r",
+              "function generateRandomNumber() {\r",
+              "    const min = 100;\r",
+              "    const max = 999;\r",
+              "    return Math.floor(Math.random() * (max - min + 1)) + min;\r",
+              "}\r",
+              "\r",
+              "// Generate a random number\r",
+              "const randomPrice = generateRandomNumber();\r",
+              "\r",
+              "// Set the Postman environment variable with the generated number\r",
+              "pm.environment.set('randomPrice', randomPrice);\r",
+              "\r",
+              "// Print the generated number in the Postman console (optional)\r",
+              "console.log('Random Generated Price', randomPrice);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Price was updated correctly \", function () {\r",
+              "    var jsonData = pm.response.json();\r",
+              "    var updatedPrice = pm.environment.get(\"randomPrice\");\r",
+              "    pm.expect(jsonData.totalprice).to.eql(updatedPrice);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "{{password}}",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "{{username}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Cookie",
+            "value": "token=abc123"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"firstname\" : \"Rolando\",\r\n    \"lastname\" : \"{{$randomLastName}}\",\r\n    \"totalprice\" : {{randomPrice}},\r\n    \"depositpaid\" : true,\r\n    \"bookingdates\" : {\r\n        \"checkin\" : \"2018-01-01\",\r\n        \"checkout\" : \"2019-01-01\"\r\n    },\r\n    \"additionalneeds\" : \"Breakfast\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://restful-booker.herokuapp.com/booking/{{BookingId}}",
+          "protocol": "https",
+          "host": [
+            "restful-booker",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "booking",
+            "{{BookingId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Booking",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 201\", function () {\r",
+              "    pm.response.to.have.status(201);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Cookie",
+            "value": "token=abc123"
+          }
+        ],
+        "url": {
+          "raw": "https://restful-booker.herokuapp.com/booking/{{BookingId}}",
+          "protocol": "https",
+          "host": [
+            "restful-booker",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "booking",
+            "{{BookingId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Booking Verifiying",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 404\", function () {\r",
+              "    pm.response.to.have.status(404);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Body matches string\", function () {\r",
+              "    pm.expect(pm.response.text()).to.include(\"Not Found\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://restful-booker.herokuapp.com/booking/000",
+          "protocol": "https",
+          "host": [
+            "restful-booker",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "booking",
+            "000"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "password",
+        "value": "password123",
+        "type": "string"
+      },
+      {
+        "key": "username",
+        "value": "admin",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ]
+}
