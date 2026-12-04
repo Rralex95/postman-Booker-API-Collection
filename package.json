@@ -1,0 +1,12 @@
+{
+  "name": "postman-booker-api-collection",
+  "version": "1.0.0",
+  "description": "Automated REST API tests for Booker API using Postman and Newman",
+  "scripts": {
+    "test": "node run-tests.js"
+  },
+  "devDependencies": {
+    "newman": "^6.1.0",
+    "newman-reporter-htmlextra": "^1.23.1"
+  }
+}
